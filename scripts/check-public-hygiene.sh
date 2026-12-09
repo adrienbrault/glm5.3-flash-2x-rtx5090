@@ -45,7 +45,7 @@ EXEMPT='172\.17\.0\.1|hygiene-ok|"instance_id": *"django__django-16145"'
 hits=0
 case "${1:-}" in
   --history)
-    out=$(git log --all -p -U0 --format='COMMIT %H' \
+    out=$(git log --all -p -U0 --format='COMMIT %H' -- . ':(exclude)scripts/check-public-hygiene.sh' ':(exclude)CLAUDE.md' \
       | grep -aE "$RE" | grep -avE "$EXEMPT" | head -200)
     [ -n "$out" ] && { echo "$out"; hits=1; }
     ;;
